@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color scheme */
+    --background: 120 5% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 120 4% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 120 4% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 120 3% 16%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 120 3% 14%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 120 3% 18%;
+    --input: 120 3% 18%;
+    --ring: 0 85% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 120 4% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 120 3% 14%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 120 3% 18%;
+    --sidebar-ring: 0 85% 55%;
+
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    /* Prevent fixed header from covering content */
+    padding-top: 3.5rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Tablet and up - matches md:h-16 */
+@media (min-width: 768px) {
+  body {
+    padding-top: 4rem;
+  }
+}
+
+@layer utilities {
+  .glow-red {
+    box-shadow: 0 0 20px hsl(0 85% 55% / 0.3), 0 0 60px hsl(0 85% 55% / 0.1);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px hsl(0 85% 55% / 0.5);
+  }
+}

@@ -1,0 +1,30 @@
+import webfinalphoto from "@/assets/Final (1).webp";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+
+const Hero = () => {
+  const { t } = useTranslation();
+
+  return (
+    <section className="relative flex min-h-[60vh] items-center justify-center overflow-hidden md:min-h-screen">
+      <div className="absolute inset-0">
+        <img
+          src={webfinalphoto}
+          alt="Champion Supplement"
+          className="h-full w-full object-cover md:object-[center_30%]"
+        />
+      </div>
+      <div className="absolute inset-0 bg-black/40" />
+      <div className="relative z-10 flex gap-2 px-4 md:gap-3 md:px-0 md:mt-12">
+        <Link
+          to="/products"
+          className="rounded-sm bg-primary px-3 py-1.5 font-display text-[9px] font-semibold uppercase tracking-wider text-primary-foreground transition-all hover:brightness-110 md:px-6 md:py-3 md:text-sm"
+        >
+          {t("hero.shopNow")}
+        </Link>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
